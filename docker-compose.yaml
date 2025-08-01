@@ -1,0 +1,31 @@
+services:
+    wordpress:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                DOCKER_UID: ${DOCKER_UID:-1000}
+                DOCKER_GID: ${DOCKER_GID:-1000}
+        ports:
+            - "80:80"
+        environment:
+            WORDPRESS_DB_HOST: "mysql"
+            WORDPRESS_DB_USER: "${DB_USER:-wordpress}"
+            WORDPRESS_DB_PASSWORD: "${DB_PASS:-wordpress}"
+            WORDPRESS_DB_NAME: "${DB_NAME:-wordpress}"
+        volumes:
+            - ./.wordpress:/var/www/html
+            - ./plugins:/var/www/html/wp-content/plugins
+            - ./themes:/var/www/html/wp-content/themes
+    mysql:
+        image: mysql:8.0-bullseye
+        environment:
+            MYSQL_DATABASE: "${DB_NAME:-wordpress}"
+            MYSQL_USER: "${DB_USER:-wordpress}"
+            MYSQL_PASSWORD: "${DB_PASS:-wordpress}"
+            MYSQL_RANDOM_ROOT_PASSWORD: "1"
+        volumes:
+            - db:/var/lib/mysql
+
+volumes:
+    db:
