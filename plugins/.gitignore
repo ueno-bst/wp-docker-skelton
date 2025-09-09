@@ -1,5 +1,2 @@
-/index.php
-
-## Exclude Git store plugin directories.
-/hello.php
-/akismet/
+*
+!.gitignore
