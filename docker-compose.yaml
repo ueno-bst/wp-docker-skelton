@@ -25,7 +25,4 @@ services:
             MYSQL_PASSWORD: "${DB_PASS:-wordpress}"
             MYSQL_RANDOM_ROOT_PASSWORD: "1"
         volumes:
-            - db:/var/lib/mysql
-
-volumes:
-    db:
+            - ./.mysql/data:/var/lib/mysql
