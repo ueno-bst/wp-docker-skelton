@@ -10,8 +10,8 @@ RUN groupmod -g ${DOCKER_GID} www-data \
     && chown www-data:www-data -R /var/www/html
 
 RUN apt update \
-    && apt install less sudo \
-    && apt clean all \
+    && apt install -y less sudo \
+    && apt clean
 
 RUN mkdir /var/www/.wp-cli \
     && chmod a+w /var/www/.wp-cli \
